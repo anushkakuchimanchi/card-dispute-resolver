@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Card Dispute Resolver
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+  HelloFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/hello/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO
+
+Outputs:
+  HelloFunctionName:
+    Value: !Ref HelloFunction
