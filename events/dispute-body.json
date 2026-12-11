@@ -1,0 +1,6 @@
+{
+    "customer_id": "cust-001",
+    "transaction_id": "txn-1001",
+    "dispute_type": "duplicate_charge",
+    "message": "I was charged twice at Coffee House"
+}

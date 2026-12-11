@@ -1,0 +1,16 @@
+{
+    "version": "2.0",
+    "routeKey": "POST /disputes",
+    "rawPath": "/disputes",
+    "headers": {
+        "content-type": "application/json"
+    },
+    "requestContext": {
+        "http": {
+            "method": "POST",
+            "path": "/disputes"
+        }
+    },
+    "body": "{\"customer_id\":\"cust-001\",\"transaction_id\":\"txn-1001\",\"dispute_type\":\"duplicate_charge\",\"message\":\"I was charged twice at Coffee House\"}",
+    "isBase64Encoded": false
+}
