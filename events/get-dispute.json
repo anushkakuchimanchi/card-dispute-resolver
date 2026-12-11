@@ -1,0 +1,15 @@
+{
+    "version": "2.0",
+    "routeKey": "GET /disputes/{dispute_id}",
+    "rawPath": "/disputes/dsp-abc123",
+    "pathParameters": {
+        "dispute_id": "dsp-abc123"
+    },
+    "requestContext": {
+        "http": {
+            "method": "GET",
+            "path": "/disputes/dsp-abc123"
+        }
+    },
+    "isBase64Encoded": false
+}

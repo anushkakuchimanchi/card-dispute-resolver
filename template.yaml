@@ -9,15 +9,37 @@ Globals:
     MemorySize: 256
 
 Resources:
-  HelloFunction:
+  DisputeApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+
+  IntakeFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: src/hello/
+      CodeUri: src/intake/
       Handler: app.lambda_handler
       Environment:
         Variables:
           LOG_LEVEL: INFO
+      Events:
+        CreateDispute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref DisputeApi
+            Path: /disputes
+            Method: post
+        GetDispute:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref DisputeApi
+            Path: /disputes/{dispute_id}
+            Method: get
 
 Outputs:
-  HelloFunctionName:
-    Value: !Ref HelloFunction
+  ApiUrl:
+    Value: !Sub "https://${DisputeApi}.execute-api.${AWS::Region}.amazonaws.com"
+  IntakeFunctionName:
+    Value: !Ref IntakeFunction
