@@ -37,9 +37,65 @@ Resources:
             ApiId: !Ref DisputeApi
             Path: /disputes/{dispute_id}
             Method: get
+            
+  DisputesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: dispute_id
+          AttributeType: S
+        - AttributeName: customer_id
+          AttributeType: S
+        - AttributeName: created_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: dispute_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: customer-created-index
+          KeySchema:
+            - AttributeName: customer_id
+              KeyType: HASH
+            - AttributeName: created_at
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  TransactionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: customer_id
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: customer_id
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+
+  PoliciesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: dispute_type
+          AttributeType: S
+      KeySchema:
+        - AttributeName: dispute_type
+          KeyType: HASH
 
 Outputs:
   ApiUrl:
     Value: !Sub "https://${DisputeApi}.execute-api.${AWS::Region}.amazonaws.com"
   IntakeFunctionName:
     Value: !Ref IntakeFunction
+  DisputesTableName:
+    Value: !Ref DisputesTable
+  TransactionsTableName:
+    Value: !Ref TransactionsTable
+  PoliciesTableName:
+    Value: !Ref PoliciesTable
