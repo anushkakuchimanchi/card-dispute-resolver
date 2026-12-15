@@ -1,0 +1,6 @@
+{
+    "customer_id": "cust-001",
+    "transaction_id": "txn-9999",
+    "dispute_type": "duplicate_charge",
+    "message": "This transaction does not exist"
+}

@@ -24,6 +24,20 @@ Resources:
       Environment:
         Variables:
           LOG_LEVEL: INFO
+          DISPUTES_TABLE: !Ref DisputesTable
+          TRANSACTIONS_TABLE: !Ref TransactionsTable
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+              Resource: !GetAtt DisputesTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+              Resource: !GetAtt TransactionsTable.Arn
       Events:
         CreateDispute:
           Type: HttpApi
@@ -37,7 +51,7 @@ Resources:
             ApiId: !Ref DisputeApi
             Path: /disputes/{dispute_id}
             Method: get
-            
+
   DisputesTable:
     Type: AWS::DynamoDB::Table
     Properties:
