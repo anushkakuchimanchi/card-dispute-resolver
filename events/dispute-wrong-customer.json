@@ -1,0 +1,6 @@
+{
+    "customer_id": "cust-002",
+    "transaction_id": "txn-1002",
+    "dispute_type": "duplicate_charge",
+    "message": "This is not my transaction"
+}
